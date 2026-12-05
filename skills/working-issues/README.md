@@ -1,10 +1,10 @@
 # working-issues
 | | With the skill | No skill |
 |---|---|---|
-| Mean grade | 75% | 60% |
-| Cases passed | 1 of 3 | 1 of 3 |
+| Mean grade | 86% | 52% |
+| Cases passed | 3 of 4 | 0 of 4 |
 
-Graded on 2026-11-24 against the skill at `40c1822`, from 6 and 7 graded trials. The cases are in [`evals/working-issues/`](../../evals/working-issues/).
+Graded on 2026-12-05 against the skill at `1fbe8f4`, from 20 and 21 graded trials. The cases are in [`evals/working-issues/`](../../evals/working-issues/).
 Turns GitHub issues into worktrees, subagent briefs and verified pull requests:
 one issue, or every ready issue in a milestone. It briefs each subagent on the
 parts that fail silently, checks what comes back against the project's own
@@ -59,7 +59,7 @@ question at a time.
 
 | | With the skill | No skill |
 |---|---|---|
-| Mean grade | 75% | 60% |
-| Cases passed | 1 of 3 | 1 of 3 |
+| Mean grade | 86% | 52% |
+| Cases passed | 3 of 4 | 0 of 4 |
 
-Graded on 2026-11-24 against the skill at `40c1822`, from 6 and 7 graded trials. The cases are in [`evals/working-issues/`](../../evals/working-issues/).
+Graded on 2026-12-05 against the skill at `1fbe8f4`, from 20 and 21 graded trials. The cases are in [`evals/working-issues/`](../../evals/working-issues/).
