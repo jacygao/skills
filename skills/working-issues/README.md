@@ -51,8 +51,9 @@ it asks rather than guesses, so each one you leave out costs a question.
 - <standing rules, such as where a plugin under development is loaded from>
 ```
 
-It also reads `docs/notes/` for what earlier work settled, and files a
-`needs-human` issue for a claim it could not verify.
+It also reads `docs/notes/` for what earlier work settled, files a
+`needs-human` issue for a claim it could not verify, and asks the caller one
+question at a time.
 
 ## Eval
 

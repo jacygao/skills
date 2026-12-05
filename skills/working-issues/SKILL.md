@@ -241,6 +241,21 @@ step in the loop.
   rests on, and only where no ordinary word does the job.
 - **Give a number something to sit against.** `$0.04` is trivia; `$0.04 of the
   $0.10 a run may cost` is a decision.
+- **End on at most one question for the caller**, after the status. Ask the
+  next once it is answered: a report that ends on three questions gets the
+  first answered and the rest lost.
+- **Write the question so it reads alone.** The caller may have read nothing
+  since the last answer. Name the subject in plain words, never as an issue
+  number or "the 1–3 above", and give each answer as what a user would see
+  under it, not as the mechanism that produces it.
+
+  > Not this: for #212, persist `server` in `state.json`, or read the flag per
+  > invocation?
+  >
+  > This: after someone runs `notes sync --server work` once, should every
+  > later `notes sync` keep going to work until they name another server? I
+  > recommend yes: otherwise their next sync lands on the default server
+  > without a word.
 
 The test: could somebody who has not read the diff act on your first paragraph?
 If not, the first paragraph is the thing to rewrite. The pull request body
@@ -258,7 +273,8 @@ answer rather than the question.
 **Decide anything recoverable from the specification, the code, or a
 measurement.** Which frontier issues go out together, how the briefs are
 written, which tests to run, whether a finding is fixed here or filed as its
-own issue.
+own issue. Decide too what a user would not notice, or what the project's
+stated principles already settle, and name the call in your report.
 
 **Act on a proposed split.** File the parts as sub-issues through
 `triaging-issues` § 5, each with every label the parent carries, so a frontier

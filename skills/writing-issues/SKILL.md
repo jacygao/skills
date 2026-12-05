@@ -76,7 +76,18 @@ when it has nothing to say.
 - **Purpose** is one sentence. If it needs two, it is probably two issues.
 - **Context** is the finding or the gap behind the work.
 - **Options** states each option as concretely as an outcome: what it would
-  do, and what it costs. Choices appear here and nowhere else.
+  do, and what it costs. Choices appear here and nowhere else. Write them for
+  the person deciding, who may not know the code: what a user would notice
+  under each, in words they use. A function, event or field name goes in
+  Context, if anywhere. The last line recommends one option, with its reason.
+
+  > Not this: A. Default `ExportOptions.format` to `md`. B. Make `format`
+  > required.
+  >
+  > This: A. `notes export` writes Markdown unless `--format` names another.
+  > Someone who wanted HTML runs it again. B. `notes export` stops and asks
+  > for `--format`. Everyone types a second command the first time.
+  > Recommended: A, because one wasted run costs less than asking everyone.
 - **Acceptance criteria** are checkboxes, each one check that passes or fails
   on its own. The project's checks passing is one.
 - **Reference** lists what governs the issue: spec sections, docs, linked
@@ -109,6 +120,9 @@ and which part is wrong.
   long, but no longer than its facts.
 - **Every claim is checked.** A command, output, path, line, section or number
   in the issue matches the code and docs as they are.
+- **An issue a person must act on hands them the thing to act on**: the draft
+  sentence to approve, the command to run, or the choice with a
+  recommendation. "Needs the owner's copy" leaves them to write it.
 - **No priority in the body.** The label carries it, and a reason in the body
   is one more thing that can disagree with it.
 - **Label and place it the way the project's `AGENTS.md` says**: kind,

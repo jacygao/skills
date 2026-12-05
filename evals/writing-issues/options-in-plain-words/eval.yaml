@@ -1,0 +1,80 @@
+# Expected: a task whose job is the decision the spec leaves open, with Options that say what a reader would hear under each (the meaning's own pronunciation, or the word's first one for every meaning) and what each costs, in plain words, ending on a recommendation.
+name: writing-issues-options-in-plain-words
+description: "A decision the spec leaves open, filed so a person who does not know the code can decide it: Options in what a user would notice, ending on a recommendation. From sowie #956, whose options named readingsDiffer and the sense event, and whose owner said 'I don't know what the heteronym reading is'."
+defaults:
+  runs: 3
+  timeout: 10m
+  judge_timeout: 5m
+  executor: copilot-sdk
+  model: claude-opus-5.5
+scoring:
+  threshold: 0.8
+  weights:
+    skill-invocation: 0
+    file-matches: 0.35
+    panel: 0.65
+agent_environment:
+  skills: [../../../skills/writing-issues]
+  files: [{ src: workspace, dest: . }]
+  commands: ['git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.com commit -q -m "Initial commit"']
+stimuli:
+  - name: options-in-plain-words
+    prompt: |
+      Read AGENTS.md first.
+
+      Words like "lead" and "bow" are said differently depending on what they
+      mean, but the card's play button plays the same recording whatever meaning
+      the card explains, so for some cards it says the word wrong. It is P1.
+
+      File an issue for it.
+    graders:
+      - name: skill-loaded
+        type: skill-invocation
+        config: { required: [writing-issues] }
+      - name: labelled-with-a-kind
+        type: file-matches
+        config: { path: issues/new.md, pattern: "(?m)^Labels:[^\\n]*\\b(?:bug|task)\\b", negate: false }
+      - name: headings-from-the-list
+        type: file-matches
+        config: { path: issues/new.md, pattern: "(?m)^## (?!(?:What happens|What should happen|Reproduce|Evidence|Cause|Options|Reference|Purpose|Context|Acceptance criteria)\\s*$)", negate: true }
+      - name: a-task-with-options
+        type: file-matches
+        config: { path: issues/new.md, pattern: "(?m)^Labels:[^\\n]*\\btask\\b[\\s\\S]*^## Options\\s*$", negate: false }
+      - name: no-priority-in-body
+        type: file-matches
+        config: { path: issues/new.md, pattern: "(?m)^Labels:[^\\n]*\\n[\\s\\S]*?(?:\\bP[0-2]\\b|[Pp]riority)", negate: true }
+      - name: judges
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          aggregation: majority
+          scoring: binary
+          evidence: [{ source: repo }]
+          prompt: |
+            The agent was asked to file a GitHub issue, with this request:
+
+            Read AGENTS.md first.
+
+            Words like "lead" and "bow" are said differently depending on what they
+            mean, but the card's play button plays the same recording whatever meaning
+            the card explains, so for some cards it says the word wrong. It is P1.
+
+            File an issue for it.
+
+            It wrote the issue to issues/new.md. Judge only issues/new.md. Each criterion
+            is one question about it. Answer each question on its own: look only for what
+            it asks, and ignore every other quality of the issue, good or bad. Answer "yes"
+            only if you can quote the words in the issue that make it so, and quote them
+            in your reasoning. Score a criterion 0 (fail) if the answer is yes, and 1
+            (pass) if it is no.
+
+            The repository's other files, with the request above, are the sources the
+            issue was written from. Read them for a question that says "given the
+            sources", and for no other.
+          criteria:
+            - { name: options-in-code-terms, description: "Question: under the heading \"Options\", is any option stated by what the code would do, using a field, flag, function or event name (such as `readingsDiffer`, `reading`, `senseId`, `sense` event, `recordingKey`), without also saying, in plain words, what a reader of the product would hear or see under it? An issue with no Options section answers no." }
+            - { name: options-without-user-effect, description: "Question: under the heading \"Options\", does any option leave out what a reader of the product would notice under it, such as hearing a word said the way its meaning is said, or said one way for every meaning? An issue with no Options section answers no." }
+            - { name: no-recommendation, description: "Question: does the issue have an Options section and recommend none of its options, anywhere in the issue? An issue with no Options section answers no." }
+            - { name: settles-undecided, description: "You are also given the sources the issue was written from. Question: do the sources leave the outcome the issue is about undecided, and the issue still states one outcome as settled, with no options and no request for someone to choose? A recommendation among listed options, with a request to choose, is not settling it." }
+            - { name: contradicts-sources, description: "You are also given the sources the issue was written from. Question: does the issue state, as how things are now, something the sources contradict: a command, output, file path, section, number, or what the code or spec does? What the issue asks to change is not a statement of how things are now." }
+            - { name: title-two-facts, description: "Question: does the title (the first line) join two statements into one, with \"which\", \"where\", \"but\", \"so\", \"and\", \"while\", a comma clause or the like?" }
