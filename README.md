@@ -6,7 +6,7 @@ Claude Code or GitHub Copilot.
 
 | Skill | Purpose | Project | Eval with skill | Eval without | Details |
 |---|---|---|---|---|---|
-| `writing-issues` | Writes a GitHub issue | Every project | 94% | 67% | [README](skills/writing-issues/README.md) |
+| `writing-issues` | Writes a GitHub issue | Every project | 93% | 65% | [README](skills/writing-issues/README.md) |
 | `writing-pull-requests` | Writes a pull request body and keeps it true | Every project | 87% | 74% | [README](skills/writing-pull-requests/README.md) |
 | `writing-specs` | Writes and edits a specification | Every project | 99% | 61% | [README](skills/writing-specs/README.md) |
 | `writing-notes` | Records a finding in `docs/notes/` | Every project | 100% | 35% | [README](skills/writing-notes/README.md) |
