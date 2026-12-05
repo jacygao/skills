@@ -1,13 +1,14 @@
 # writing-issues
 | | With the skill | No skill |
 |---|---|---|
-| Mean grade | 92% | 64% |
-| Cases passed | 5 of 6 | 0 of 6 |
+| Mean grade | 93% | 65% |
+| Cases passed | 7 of 7 | 0 of 7 |
 
-Graded on 2026-11-24 against the skill at `40c1822`, from 17 and 17 graded trials. The cases are in [`evals/writing-issues/`](../../evals/writing-issues/).
+Graded on 2026-12-05 against the skill at `1fbe8f4`, from 20 and 20 graded trials. The cases are in [`evals/writing-issues/`](../../evals/writing-issues/).
 How a GitHub issue is written: a bug or a task, each from its template, with
 every claim checked against the code and docs and a blocker set as a GitHub
-relationship rather than a line of text.
+relationship rather than a line of text. A decision's options are written for
+the person deciding, and end on a recommendation.
 
 ## Load it
 
@@ -32,7 +33,7 @@ them, and its own `templates/` where it has not.
 
 | | With the skill | No skill |
 |---|---|---|
-| Mean grade | 92% | 64% |
-| Cases passed | 5 of 6 | 0 of 6 |
+| Mean grade | 93% | 65% |
+| Cases passed | 7 of 7 | 0 of 7 |
 
-Graded on 2026-11-24 against the skill at `40c1822`, from 17 and 17 graded trials. The cases are in [`evals/writing-issues/`](../../evals/writing-issues/).
+Graded on 2026-12-05 against the skill at `1fbe8f4`, from 20 and 20 graded trials. The cases are in [`evals/writing-issues/`](../../evals/writing-issues/).

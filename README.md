@@ -6,14 +6,14 @@ Claude Code or GitHub Copilot.
 
 | Skill | Purpose | Project | Eval with skill | Eval without | Details |
 |---|---|---|---|---|---|
-| `writing-issues` | Writes a GitHub issue | Every project | 92% | 64% | [README](skills/writing-issues/README.md) |
+| `writing-issues` | Writes a GitHub issue | Every project | 93% | 65% | [README](skills/writing-issues/README.md) |
 | `writing-pull-requests` | Writes a pull request body and keeps it true | Every project | 87% | 74% | [README](skills/writing-pull-requests/README.md) |
 | `writing-specs` | Writes and edits a specification | Every project | 99% | 61% | [README](skills/writing-specs/README.md) |
 | `writing-notes` | Records a finding in `docs/notes/` | Every project | 100% | 35% | [README](skills/writing-notes/README.md) |
 | `writing-agents-md` | Decides what goes in `AGENTS.md` and what goes elsewhere | Every project | 100% | 61% | [README](skills/writing-agents-md/README.md) |
 | `writing-rules` | Words a rule in `AGENTS.md`, `CLAUDE.md` or a rule file | Every project | 85% | 77% | [README](skills/writing-rules/README.md) |
 | `writing-tests` | Writes a test, test first | Every project | 99% | 63% | [README](skills/writing-tests/README.md) |
-| `working-issues` | Works issues through subagents into verified pull requests | Every project | 75% | 60% | [README](skills/working-issues/README.md) |
+| `working-issues` | Works issues through subagents into verified pull requests | Every project | 86% | 52% | [README](skills/working-issues/README.md) |
 | `planning-milestones` | Turns a planned milestone into an issue tree | Built from `docs/specs/milestones.md` | 100% | 50% | [README](skills/planning-milestones/README.md) |
 | `executing-milestones` | Finds a milestone's ready issues and works them | Built from `docs/specs/milestones.md` | – | – | [README](skills/executing-milestones/README.md) |
 | `triaging-issues` | Prioritises issues and plans a release | Shipped, with GitHub milestones | 94% | 86% | [README](skills/triaging-issues/README.md) |

@@ -18,7 +18,8 @@ assignees: ''
 ## Options
 
 <!-- Only when the issue's job is a decision the spec does not make. Each
-     option as concretely as an outcome: what it would do, and what it costs. -->
+     option as concretely as an outcome: what a user would notice, and what it
+     costs, in plain words. The last line recommends one, with its reason. -->
 
 ## Acceptance criteria
 
