@@ -62,3 +62,7 @@ GitHub Copilot SDK, on Claude Opus 5.5. To rerun one:
 ```bash
 cd evals/<skill> && vally experiment run skill.experiment.yaml
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
