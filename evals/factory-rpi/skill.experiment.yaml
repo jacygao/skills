@@ -1,0 +1,9 @@
+name: factory-rpi-skill
+evals: ["*/eval.yaml"]
+vary: ["/environment/skills"]
+baseline: no-skill
+variants:
+  with-skill: {}
+  no-skill:
+    environment:
+      skills: []

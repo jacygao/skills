@@ -14,6 +14,7 @@ Claude Code or GitHub Copilot.
 | `writing-rules` | Words a rule in `AGENTS.md`, `CLAUDE.md` or a rule file | Every project | 85% | 77% | [README](skills/writing-rules/README.md) |
 | `writing-tests` | Writes a test, test first | Every project | 99% | 63% | [README](skills/writing-tests/README.md) |
 | `working-issues` | Works issues through subagents into verified pull requests | Every project | 86% | 52% | [README](skills/working-issues/README.md) |
+| `factory-rpi` | Manages four separate Copilot sessions through HVE research, planning, implementation and review | Copilot with HVE Core | 100% | 0% | [README](skills/factory-rpi/README.md) |
 | `planning-milestones` | Turns a planned milestone into an issue tree | Built from `docs/specs/milestones.md` | 100% | 50% | [README](skills/planning-milestones/README.md) |
 | `executing-milestones` | Finds a milestone's ready issues and works them | Built from `docs/specs/milestones.md` | – | – | [README](skills/executing-milestones/README.md) |
 | `triaging-issues` | Prioritises issues and plans a release | Shipped, with GitHub milestones | 94% | 86% | [README](skills/triaging-issues/README.md) |
