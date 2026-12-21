@@ -9,7 +9,7 @@ and messaging enabled, or use `hc` with interactive Copilot workers.
 ## What to add to AGENTS.md
 
 ```markdown
-- Load `factory-rpi` when asked to run Factory with HVE in separate sessions.
+- Load `factory-rpi` for Factory with HVE or a Factory Architect consultation.
 ```
 
 ## Use it
@@ -18,7 +18,19 @@ and messaging enabled, or use `hc` with interactive Copilot workers.
 > and review in separate Copilot sessions. Stop for plan approval. Keep changes local.
 
 For a larger initiative, ask the PM to develop a PRD with you first. The PM
-uses HVE's `requirements-author` PRD lifecycle, not a fifth worker.
+uses HVE's `requirements-author` PRD lifecycle in the PM session.
+
+## Optional Architect
+
+> Use factory-rpi to send just the Architect. Compare the two demos' Bicep
+> modules. What can we reuse without tying their deployments together?
+> Recommendations only.
+
+The Architect uses HVE's System Architecture Reviewer to compare options
+against the current code. It returns advice without changing files or
+creating ADRs. In full RPI, the PM adds this session between research and
+planning for an open design decision or on request. You choose the design
+before the Planner turns it into a plan. Routine work keeps four workers.
 
 ## Seeing workers in herdr
 
@@ -33,7 +45,7 @@ Outside herdr, Factory defaults to native Copilot sessions.
 Select `gpt-6.3-astra` with `high` effort in `/model` before invoking the PM.
 The skill uses the current session for the PM. It requests Claude Opus 5.5
 at high effort for research and implementation, and GPT-6.3 Astra at max
-effort for planning and review. Both transports use the same
+effort for architecture, planning and review. Both transports use the same
 [role settings](SKILL.md#model-selection). If a model or effort is unavailable,
 the PM asks before substituting another.
 
@@ -45,8 +57,9 @@ runs, not live worker launches.
 | | With the skill | No skill |
 |---|---|---|
 | Mean grade | 100% | 0% |
-| Cases passed | 4 of 4 | 0 of 4 |
+| Cases passed | 6 of 6 | 0 of 6 |
 
-Graded on 2026-12-21 against `SKILL.md` blob `ecdf708`, with twelve trials
+Graded on 2026-12-21 against `SKILL.md` blob `81aba8f`, with eighteen trials
 per variant. The cases cover PRD and phase ownership, changed candidates,
-unavailable model settings and missing herdr sidebar registration.
+unavailable model settings, missing herdr sidebar registration, standalone
+architecture advice and design handoff to the Planner.

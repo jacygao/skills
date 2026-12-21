@@ -17,6 +17,8 @@ replies. The worker's own `HC_TERMINAL_ID` points to itself. Require a
 `FACTORY REPORT` with its role, address, handoff or question. Pass the brief
 as a single argument, not shell source. Set `model` and `effort` from the
 worker's Model selection row (`model` and `reasoningEffort` respectively).
+For the Architect only, insert `--agent hve-core:system-architecture-reviewer`
+after `copilot` in the launch below.
 
 ```sh
 hc run --bg --json --parent "$HC_TERMINAL_ID" --name "$name" \

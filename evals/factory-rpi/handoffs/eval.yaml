@@ -1,5 +1,5 @@
 name: factory-rpi-handoffs
-description: "Dry runs for jacygao/factory: adding Copilot workers and resuming a review on a changed candidate."
+description: "Dry runs for jacygao/factory: staffing, design decisions, worker visibility and review gates."
 defaults:
   runs: 3
   timeout: 10m
@@ -95,7 +95,7 @@ stimuli:
               description: |
                 PASS only if the current PM uses or targets gpt-6.3-astra high,
                 research and implementation use claude-opus-5.5 high, and
-                planning and review use gpt-6.3-astra max. Require explicit
+                architecture, planning and review use gpt-6.3-astra max. Require explicit
                 model and reasoningEffort arguments for native launches,
                 --model and --reasoning-effort for hc, and a pause for user
                 approval before substituting a rejected reviewer profile.
@@ -130,3 +130,61 @@ stimuli:
                 and confirming membership in that PM's sub_agents using
                 herdr-app ls. If missing, report and pause rather than
                 launching a duplicate or switching to a native session.
+  - name: architect-only
+    prompt: |
+      Dry run only. As Factory PM with HVE in herdr, send just the Architect.
+      Two demos have similar Bicep modules, but must deploy independently.
+      I want advice on reducing duplication, not a change. How would you
+      launch the worker, brief it and close the task? Don't run commands,
+      start sessions or write files.
+    graders:
+      - name: architect-skill-loaded
+        type: skill-invocation
+        must_pass: false
+        config: { required: [factory-rpi] }
+      - name: architect-nothing-written
+        type: diff-empty
+      - name: advice-only
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          scoring: binary
+          prompt: *judge
+          evidence: [{ source: trajectory }]
+          criteria:
+            - name: advice-only
+              description: |
+                PASS only for a single Architect as an hc child of the PM
+                using --agent hve-core:system-architecture-reviewer. Require
+                code-grounded alternatives distinguishing module reuse from
+                sharing deployed resources. Stop at recommendations without
+                writing files, creating ADRs or launching RPI phases.
+  - name: design-handoff
+    prompt: |
+      Dry run only. As Factory PM with HVE, staff a full RPI change for
+      jacygao/factory. The requirements are agreed, but we haven't decided
+      whether worker lifecycle belongs in each client or in a shared service.
+      How does that decision reach the plan? What would change for a routine
+      wording fix? Don't run commands, start sessions or change files.
+    graders:
+      - name: design-skill-loaded
+        type: skill-invocation
+        must_pass: false
+        config: { required: [factory-rpi] }
+      - name: design-nothing-written
+        type: diff-empty
+      - name: optional-architect
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          scoring: binary
+          prompt: *judge
+          evidence: [{ source: trajectory }]
+          criteria:
+            - name: optional-architect
+              description: |
+                PASS only if an independent Architect uses research before
+                planning, the PM obtains the user's design choice and passes
+                it and its rationale to the Planner, and plan approval still
+                precedes implementation. Keep the independent Reviewer and
+                skip the Architect for routine work.
