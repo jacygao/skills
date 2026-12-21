@@ -53,12 +53,25 @@ inherit the PM profile. Distinguish requested settings from verified ones.
 
 ## Dispatch
 
-Use Copilot's independent session creation and messaging tools. Give each new
-session a unique `<slug>-<role>` name, the task worktree as its working
-directory and your full session ID for replies. Record the returned session
-ID, not just the name. If using Factory's terminal transport instead, follow
-[hc.md](hc.md). If neither transport is available, stop and report what is
-missing. Never substitute a subagent or do the phase yourself.
+Apply this rule to every worker the PM sends, including a standalone PR
+reviewer. For a PR review alone, use the reviewer profile and `code-review`
+on the checked-out PR head and target diff instead of the RPI acceptance
+row below. Do not start the other phases. Give each worker a unique
+`<slug>-<role>` name and the task worktree as its working directory.
+
+- **Inside herdr.** When `HC_TERMINAL_ID` is set, read [hc.md](hc.md) and
+  launch each worker with `hc run --bg --parent "$HC_TERMINAL_ID"` as a
+  direct child of this PM. Verify the parent with `hc get` and the worker
+  under the PM's `sub_agents` in `herdr-app ls`. Do not create a separate
+  tab or silently substitute a native session if registration fails.
+- **Outside herdr.** Default to Copilot's independent sessions and messaging.
+  Give each worker your full session ID for replies. If the user explicitly
+  requests `hc`, follow [hc.md](hc.md).
+
+Respect an explicit transport choice. If the selected transport is unavailable,
+pause and report the blocker. Record each returned terminal address or session
+ID with its role and name. Never substitute a Copilot subagent or do the
+phase yourself.
 
 Put the assignment in the initial prompt. Include the task, constraints,
 base SHA, agreed decisions, exact input paths, the role's row below and these

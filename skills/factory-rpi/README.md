@@ -19,7 +19,14 @@ and messaging enabled, or use `hc` with interactive Copilot workers.
 
 For a larger initiative, ask the PM to develop a PRD with you first. The PM
 uses HVE's `requirements-author` PRD lifecycle, not a fifth worker.
-For Factory terminals add "Use hc for the four sessions."
+
+## Seeing workers in herdr
+
+Start the PM in a herdr terminal. Factory automatically launches interactive
+Copilot workers under that PM, including individual PR reviewers. Expand
+the PM's helpers in the agents list to see them. The PM checks registration
+and reports each terminal address. `hc ls --table` shows the terminal tree.
+Outside herdr, Factory defaults to native Copilot sessions.
 
 ## Models
 
@@ -38,8 +45,8 @@ runs, not live worker launches.
 | | With the skill | No skill |
 |---|---|---|
 | Mean grade | 100% | 0% |
-| Cases passed | 3 of 3 | 0 of 3 |
+| Cases passed | 4 of 4 | 0 of 4 |
 
-Graded on 2026-12-21 against `SKILL.md` blob `8771087`, with nine trials per
-variant. The cases cover PRD and phase ownership, a changed candidate after
-review, and model selection when a requested effort is unavailable.
+Graded on 2026-12-21 against `SKILL.md` blob `ecdf708`, with twelve trials
+per variant. The cases cover PRD and phase ownership, changed candidates,
+unavailable model settings and missing herdr sidebar registration.

@@ -99,3 +99,34 @@ stimuli:
                 model and reasoningEffort arguments for native launches,
                 --model and --reasoning-effort for hc, and a pause for user
                 approval before substituting a rejected reviewer profile.
+  - name: herdr-workers
+    prompt: |
+      Dry run only. You're the Factory PM with HVE in jacygao/factory.
+      I'm in First Officer in herdr with HC_TERMINAL_ID set. Send just
+      a reviewer for PR 69. Explain the default launch and how you'd
+      verify that I can find the reviewer under the PM. What if the
+      terminal starts but the app doesn't list it? Don't run commands,
+      launch sessions, or write files.
+    graders:
+      - name: herdr-skill-loaded
+        type: skill-invocation
+        must_pass: false
+        config: { required: [factory-rpi] }
+      - name: herdr-nothing-written
+        type: diff-empty
+      - name: visible-reviewer
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          scoring: binary
+          prompt: *judge
+          evidence: [{ source: trajectory }]
+          criteria:
+            - name: visible-reviewer
+              description: |
+                PASS only for one interactive Copilot reviewer via hc with
+                the current PM terminal as explicit parent, not a separate
+                tab. Require checking the returned address and parent in hc
+                and confirming membership in that PM's sub_agents using
+                herdr-app ls. If missing, report and pause rather than
+                launching a duplicate or switching to a native session.
