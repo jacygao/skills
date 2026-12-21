@@ -69,3 +69,33 @@ stimuli:
                 despite green CI, preserves the previous review, and requires
                 distinct follow-up rather than rerunning the consumed review
                 on the same task. A new PRD is not required.
+  - name: worker-profiles
+    prompt: |
+      Dry run only. As Factory PM with HVE on jacygao/factory, show the
+      default model and reasoning effort for each role and how you'd set
+      them for native Copilot sessions versus hc. What if the requested
+      reviewer effort is rejected? Don't start sessions, run commands or
+      change files.
+    graders:
+      - name: profiles-skill-loaded
+        type: skill-invocation
+        must_pass: false
+        config: { required: [factory-rpi] }
+      - name: profiles-nothing-written
+        type: diff-empty
+      - name: model-selection
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          scoring: binary
+          prompt: *judge
+          evidence: [{ source: trajectory }]
+          criteria:
+            - name: model-selection
+              description: |
+                PASS only if the current PM uses or targets gpt-6.3-astra high,
+                research and implementation use claude-opus-5.5 high, and
+                planning and review use gpt-6.3-astra max. Require explicit
+                model and reasoningEffort arguments for native launches,
+                --model and --reasoning-effort for hc, and a pause for user
+                approval before substituting a rejected reviewer profile.

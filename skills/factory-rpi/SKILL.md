@@ -10,12 +10,35 @@ sessions in sequence, not four turns in one session. You own scope, questions,
 handoffs and delivery. Only the implementer changes product files. Do not run
 the single-agent RPI orchestrator or another PM alongside this workflow.
 
+## Model selection
+
+| Role | `model` | `reasoningEffort` |
+|---|---|---|
+| PM (current session) | `gpt-6.3-astra` | `high` |
+| Researcher | `claude-opus-5.5` | `high` |
+| Planner (including critique) | `gpt-6.3-astra` | `max` |
+| Implementer | `claude-opus-5.5` | `high` |
+| Reviewer | `gpt-6.3-astra` | `max` |
+
+The PM stays in the invoking session. If its settings differ, direct the user
+to `/model` to select the PM profile. Do not change global defaults.
+For each native worker, pass both `model` and `reasoningEffort` from its row
+as explicit `create_session` arguments, not just text in the brief. For `hc`
+pass `--model` and `--reasoning-effort` as shown in [hc.md](hc.md).
+
+Use an explicit user override for the named role only. If a profile is
+unavailable, rejected or visibly replaced by policy, pause and ask the user
+before proceeding with a substitute. Do not silently retry with Auto or
+inherit the PM profile. Distinguish requested settings from verified ones.
+
 ## Set up the task
 
 1. Confirm the task, acceptance criteria, base revision and delivery authority.
-   For a dry run, describe the decisions and briefs only. Name the exact HVE
-   skill for each owner, including the PM when a PRD is needed, and the
-   evidence each gate consumes. Do not start sessions or change anything.
+   For a dry run, do not start sessions or change anything. When describing
+   staffing, identify four separate sessions, each session's HVE skill and
+   input evidence, and the PM's skill if a PRD is needed. Explain how the
+   fresh reviewer gets the approved plan path and inspects the frozen diff
+   in the shared worktree.
 2. Use a dedicated clean task worktree shared by the four roles. Reuse the
    user's designated checkout if suitable; otherwise create a new branch and
    worktree from the agreed base in a trusted location. Record the absolute

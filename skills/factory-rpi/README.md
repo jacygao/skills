@@ -21,6 +21,15 @@ For a larger initiative, ask the PM to develop a PRD with you first. The PM
 uses HVE's `requirements-author` PRD lifecycle, not a fifth worker.
 For Factory terminals add "Use hc for the four sessions."
 
+## Models
+
+Select `gpt-6.3-astra` with `high` effort in `/model` before invoking the PM.
+The skill uses the current session for the PM. It requests Claude Opus 5.5
+at high effort for research and implementation, and GPT-6.3 Astra at max
+effort for planning and review. Both transports use the same
+[role settings](SKILL.md#model-selection). If a model or effort is unavailable,
+the PM asks before substituting another.
+
 ## Eval
 
 [Factory handoff cases](../../evals/factory-rpi/) exercise PM decisions in dry
@@ -29,8 +38,8 @@ runs, not live worker launches.
 | | With the skill | No skill |
 |---|---|---|
 | Mean grade | 100% | 0% |
-| Cases passed | 2 of 2 | 0 of 2 |
+| Cases passed | 3 of 3 | 0 of 3 |
 
-Graded on 2026-12-21 against `SKILL.md` blob `f42c108`, with six trials per
-variant. The cases cover PRD and phase ownership, and a changed candidate
-after review.
+Graded on 2026-12-21 against `SKILL.md` blob `8771087`, with nine trials per
+variant. The cases cover PRD and phase ownership, a changed candidate after
+review, and model selection when a requested effort is unavailable.

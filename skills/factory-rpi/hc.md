@@ -3,10 +3,12 @@
 Use this instead of native peer sessions when the user wants herdr-core
 (`hc`). Run an interactive Copilot CLI with HVE Core, not Factory's default
 Claude command. Check `hc ls --all` for name collisions. Pass the filled
-brief as a single argument, not shell source.
+brief as a single argument, not shell source. Set `model` and `effort` from
+the worker's Model selection row (`model` and `reasoningEffort` respectively).
 
 ```sh
-hc run --bg --name "$name" --cwd "$worktree" copilot --name "$name" --interactive "$brief"
+hc run --bg --name "$name" --cwd "$worktree" copilot --name "$name" \
+  --model "$model" --reasoning-effort "$effort" --interactive "$brief"
 ```
 
 Use the returned terminal address for all subsequent commands. In the
