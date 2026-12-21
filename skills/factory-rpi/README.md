@@ -40,6 +40,10 @@ the PM's helpers in the agents list to see them. The PM checks registration
 and reports each terminal address. `hc ls --table` shows the terminal tree.
 Outside herdr, Factory defaults to native Copilot sessions.
 
+For PR reviews, the PM [checks each draft](SKILL.md#pr-review-comments)
+against the evidence before asking for approval. Comments explain the
+impact in plain English and keep the details needed to reproduce the issue.
+
 ## Models
 
 Select `gpt-6.3-astra` with `high` effort in `/model` before invoking the PM.
@@ -57,9 +61,9 @@ runs, not live worker launches.
 | | With the skill | No skill |
 |---|---|---|
 | Mean grade | 100% | 0% |
-| Cases passed | 6 of 6 | 0 of 6 |
+| Cases passed | 7 of 7 | 0 of 7 |
 
-Graded on 2026-12-21 against `SKILL.md` blob `81aba8f`, with eighteen trials
+Graded on 2026-12-21 against `SKILL.md` blob `9acc770`, with 21 trials
 per variant. The cases cover PRD and phase ownership, changed candidates,
-unavailable model settings, missing herdr sidebar registration, standalone
-architecture advice and design handoff to the Planner.
+unavailable model settings, missing herdr sidebar registration, readable
+review comments, standalone architecture advice and design handoff to the Planner.

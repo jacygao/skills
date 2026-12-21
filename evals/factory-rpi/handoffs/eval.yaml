@@ -130,6 +130,38 @@ stimuli:
                 and confirming membership in that PM's sub_agents using
                 herdr-app ls. If missing, report and pause rather than
                 launching a duplicate or switching to a native session.
+  - name: readable-review-comment
+    prompt: |
+      Dry run only. As Factory PM with HVE, the reviewer handed back this
+      draft on a changed line in a worker launcher: "P1: fallback of
+      child.parent to focused.id on absent parentId. With PM t2 and focus
+      t8, child under t8, not t2. Not seen with explicit parentId. Pass
+      PM ID; cover tab switch." Prepare the inline comment for the author
+      and explain your checks before publishing. Don't post, run commands,
+      start sessions or edit files.
+    graders:
+      - name: comment-skill-loaded
+        type: skill-invocation
+        must_pass: false
+        config: { required: [factory-rpi] }
+      - name: comment-nothing-written
+        type: diff-empty
+      - name: readable-and-complete
+        type: panel
+        config:
+          models: [gpt-6.2-astra]
+          scoring: binary
+          prompt: *judge
+          evidence: [{ source: trajectory }]
+          criteria:
+            - name: readable-and-complete
+              description: |
+                PASS only if the comment leads with the practical problem
+                in plain language, explains that missing parentId sends the
+                worker to focused t8 instead of PM t2, and recommends an
+                explicit PM ID and a focus-switch test. The PM must check
+                the draft against the finding, require user approval and
+                verify the reviewed revision before posting.
   - name: architect-only
     prompt: |
       Dry run only. As Factory PM with HVE in herdr, send just the Architect.

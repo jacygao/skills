@@ -127,6 +127,20 @@ or the applicable row below, and these instructions:
 | Implementer: `rpi-implement` | Work only the approved plan and scope. Update plan markers and the changes record, run project checks and report the exact diff boundary, including untracked files. Commit only if authorized. Hand off only reconciled, review-ready work. |
 | Reviewer: `rpi-review` | Start fresh with the base, candidate, requirements, research, plan, critique and changes record, not the implementer's conversation. Inspect the actual delta and validation evidence. Write only review evidence. Return the review path, execution status, outcome, findings and routes. Never fix product files. |
 
+## PR review comments
+
+Ask the Reviewer to draft each comment for a reader without the report.
+Start with the problem and its impact in plain English. Show the trigger,
+expected result and actual result with a short example. End with a concrete
+fix and a regression check where useful. Explain unfamiliar labels and keep
+long expressions out of the opening paragraph.
+
+Before requesting approval, compare each draft with the review evidence.
+Keep the identifiers needed to reproduce the issue. Distinguish observed
+failures from possible consequences. Rewrite unclear wording without
+changing the finding, then show the user the draft. Only post approved
+comments after confirming the PR still matches the reviewed revision.
+
 ## Control the gates
 
 - Wait for a report from the assigned ID. Check that each referenced input
